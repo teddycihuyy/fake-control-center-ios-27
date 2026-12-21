@@ -3,338 +3,260 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Control Center iOS 27 - B/W</title>
-<!-- FONT SF PRO - CDN BARU YANG STABIL DI ANDROID -->
+<title>Control Center Maker - 2112 - No Island</title>
 <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
 <link href="https://fonts.cdnfonts.com/css/sf-pro-text" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-  @font-face{font-family:'SF Pro Display';src:url('https://sf.abarba.me/SF-Pro-Display-Regular.otf') format('opentype');font-weight:400}
-  @font-face{font-family:'SF Pro Display';src:url('https://sf.abarba.me/SF-Pro-Display-Semibold.otf') format('opentype');font-weight:600}
-  @font-face{font-family:'SF Pro Display';src:url('https://sf.abarba.me/SF-Pro-Display-Bold.otf') format('opentype');font-weight:700}
-
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,'Inter',sans-serif;-webkit-tap-highlight-color:transparent;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
-  body{background:#0a0a0a;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden}
-  .iphone{width:100%;max-width:400px;height:100dvh;position:relative;overflow:hidden;background:#000}
-  /* BACKGROUND HITAM PUTIH - CLEAN */
-  .wall{position:absolute;inset:0;background:linear-gradient(180deg,#1a1a1a 0%,#000 55%,#111 100%)}
-  .wall::after{content:"";position:absolute;inset:0;background:radial-gradient(400px 300px at 50% -10%, rgba(255,255,255,.12), transparent 60%)}
-  /* NO DYNAMIC ISLAND - SUDAH DIHAPUS */
-  .cc{position:relative;z-index:5;padding:32px 16px 16px;height:100%;display:flex;flex-direction:column;gap:13px;overflow-y:auto;scrollbar-width:none}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,'Inter',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+  body{background:#000;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  .iphone{width:100%;max-width:400px;height:100dvh;max-height:880px;position:relative;overflow:hidden;background:#000;border-radius:48px;border:4px solid #c8c8c8;box-shadow:0 0 0 3px #000, 0 20px 60px rgba(0,0,0,.6)}
+  @media(max-width:420px){.iphone{border-radius:0;border:none;max-height:none;height:100dvh}}
+  .wall{position:absolute;inset:0;background:linear-gradient(180deg,#3a3a4a 0%,#1a1a22 45%,#2a1a1a 70%,#0a0a0a 100%)}
+  .wall::before{content:"";position:absolute;width:280px;height:280px;background:radial-gradient(circle,#ff5a3c 0%, transparent 65%);top:28%;left:-40px;filter:blur(28px);opacity:.75}
+  .wall::after{content:"";position:absolute;width:260px;height:260px;background:radial-gradient(circle,#3c8bff 0%, transparent 65%);top:45%;right:-40px;filter:blur(28px);opacity:.6}
+  .dock-blur{position:absolute;bottom:18px;left:18px;right:18px;display:flex;gap:12px;filter:blur(8px);opacity:.7}
+  .dock-blur i{flex:1;height:58px;border-radius:14px;display:block}
+  .dock-blur i:nth-child(1){background:#3cc25a}.dock-blur i:nth-child(2){background:#2a6bff}.dock-blur i:nth-child(3){background:#2aa84a}.dock-blur i:nth-child(4){background:#e53a3a}
+  .cc{position:relative;z-index:5;padding:14px 14px 14px;height:100%;display:flex;flex-direction:column;gap:13px;overflow-y:auto;scrollbar-width:none}
   .cc::-webkit-scrollbar{display:none}
-  .glass{background:rgba(255,255,255,.14);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.22);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 10px 24px rgba(0,0,0,.35)}
-  svg{flex-shrink:0;display:block}
-  .clock-box{color:#fff;padding:4px 4px 2px}
-  .clock-box .toprow{display:flex;justify-content:space-between;align-items:center}
-  .clock-box .date{font-size:15px;font-weight:600}
-  .clock-box .time{font-size:58px;font-weight:700;letter-spacing:-0.045em;line-height:1.02;font-variant-numeric:tabular-nums}
-  .clock-box .small{font-size:13px;opacity:.8;margin-top:3px;font-family:'SF Pro Text',sans-serif}
-  .edit-btn{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
-  .edit-btn:active{transform:scale(.95)}
-  .edit-panel{display:none;padding:14px;color:#fff}
+  .glass{background:rgba(255,255,255,.22);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.28);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  svg{display:block;flex-shrink:0}
+  /* TOP BAR - TANPA DYNAMIC ISLAND */
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;padding:2px 2px 0}
+  .topbtn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 2px;color:#fff}
+  .status .left{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+  .status .right{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+  .batt{width:26px;height:13px;border:1px solid rgba(255,255,255,.5);border-radius:4px;position:relative;padding:1.5px}
+  .batt::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;background:rgba(255,255,255,.5);border-radius:1px}
+  .batt i{display:block;height:100%;width:100%;background:#fff;border-radius:2px}
+  .row1{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .connect{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .c-icon{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;transition:.15s}
+  .c-icon:active{transform:scale(.92)}
+  .c-icon svg{width:22px;height:22px}
+  .c-icon.blue{background:#0a84ff}.c-icon.blue2{background:#0a84ff}
+  .c-icon.green{background:#30d158}
+  .c-icon.off{background:rgba(255,255,255,.3)}
+  .c-icon.airplane-off{background:rgba(255,255,255,.35)}
+  .music{padding:13px 13px 11px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+  .music .top-mini{display:flex;justify-content:flex-end}
+  .music .airplay{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+  .music .airplay svg{width:16px;height:16px}
+  .music-info{margin-top:6px}
+  .music-info b{font-size:15px;line-height:1.15;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .music-info span{font-size:13px;opacity:.8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .music-controls{display:flex;align-items:center;gap:16px;margin-top:10px}
+  .music-controls button{background:none;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .music-controls button svg{width:20px;height:20px}
+  .music-controls button.play svg{width:24px;height:24px}
+  .music-progress{height:3px;background:rgba(255,255,255,.35);border-radius:99px;margin-top:10px;overflow:hidden}
+  .music-progress i{display:block;height:100%;width:42%;background:#fff;border-radius:99px}
+  .row2{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+  .circle-btn{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+  .circle-btn svg{width:26px;height:26px}
+  .circle-btn.lock-on{background:#30d158}
+  .circle-btn.bell-off{background:rgba(255,255,255,.22);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25)}
+  .pill-slider{border-radius:99px;position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:14px;color:#fff}
+  .pill-slider .fill{position:absolute;bottom:0;left:0;right:0;background:#fff;z-index:0;transition:.15s}
+  .pill-slider .content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;mix-blend-mode:difference}
+  .pill-slider .content svg{width:22px;height:22px}
+  .pill-slider input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+  .pill-slider .pct{font-size:12px;font-weight:700}
+  .focus{padding:12px 14px;display:flex;align-items:center;gap:10px;color:#fff;cursor:pointer}
+  .focus .icons{display:flex;align-items:center}
+  .focus .f-ic{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+  .focus .f-ic svg{width:14px;height:14px}
+  .focus .f-ic.purple{background:#8e5cf6}.focus .f-ic.blue{background:#0a84ff}.focus .f-ic.orange{background:#ff9f0a}
+  .focus b{font-size:14px;font-weight:600}
+  .focus .chev{margin-left:auto;opacity:.7}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tool{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;transition:.15s}
+  .tool:active{transform:scale(.92)}
+  .tool svg{width:26px;height:26px}
+  .tool.flash{background:rgba(255,255,255,.22);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25)}
+  .tool.timer{background:rgba(30,30,30,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15)}
+  .tool.calc{background:#ff3b30}.tool.cam{background:#0a84ff}
+  .tool.mirror{background:rgba(255,255,255,.22);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25)}
+  .tool.qr{background:rgba(255,255,255,.22);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25)}
+  .tool.on{background:#fff;color:#000}
+  .edit-panel{display:none;padding:14px;color:#fff;margin-top:2px}
   .edit-panel.show{display:block}
-  .edit-panel label{font-size:12px;opacity:.8;display:block;margin:10px 0 5px}
-  .edit-panel input{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 12px;border-radius:12px;font-size:15px;outline:none}
+  .edit-panel label{font-size:12px;opacity:.8;display:block;margin:9px 0 5px}
+  .edit-panel input{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 12px;border-radius:12px;font-size:14px;outline:none}
   .edit-panel input::-webkit-calendar-picker-indicator{filter:invert(1)}
-  .edit-panel .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .edit-panel .save{width:100%;margin-top:14px;background:#fff;color:#000;border:none;padding:11px;border-radius:99px;font-weight:700;font-size:15px;cursor:pointer}
-  .edit-panel .toggle-auto{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;font-weight:600}
-  .mini-switch{width:44px;height:26px;background:#fff;border-radius:99px;position:relative;cursor:pointer;flex-shrink:0}
-  .mini-switch::after{content:"";position:absolute;width:22px;height:22px;background:#000;border-radius:50%;top:2px;right:2px;transition:.2s}
-  .mini-switch.off{background:rgba(255,255,255,.3)}
-  .mini-switch.off::after{right:auto;left:2px;background:#fff}
-  /* QUAD - HITAM PUTIH */
-  .quad{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .mini{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:11px 10px;cursor:pointer;color:#fff;transition:.18s}
-  .mini:active{transform:scale(.96)}
-  .mini .ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;background:rgba(255,255,255,.15);color:#fff}
-  .mini .ic svg{width:20px;height:20px}
-  .mini b{font-size:13px;display:block;line-height:1.15;font-weight:600}
-  .mini span{font-size:11px;opacity:.7;line-height:1.2;font-family:'SF Pro Text',sans-serif}
-  .mini.active{background:#fff;color:#000}
-  .mini.active span{opacity:.55}
-  .mini.active .ic{background:#000;color:#fff}
-  /* GRID */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .tile{padding:14px;min-height:78px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s}
-  .tile:active{transform:scale(.97)}
-  .tile .icon-row{display:flex;justify-content:space-between;align-items:flex-start}
-  .tile .icon{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#fff}
-  .tile .icon svg{width:19px;height:19px}
-  .tile .dot{width:8px;height:8px;border-radius:50%;background:#fff;margin-top:4px}
-  .tile .dot.off{background:transparent;border:1.5px solid rgba(255,255,255,.7)}
-  .tile .label{font-size:14px;font-weight:600}
-  .tile .sub{font-size:12px;opacity:.75;margin-top:1px;font-family:'SF Pro Text',sans-serif}
-  .tile.dnd-on{background:#fff;color:#000;border-color:#fff}
-  .tile.dnd-on .icon{background:#000;color:#fff}
-  .tile.dnd-on .dot{background:#000}
-  .tile.rot-on{background:#fff;color:#000}
-  .tile.rot-on .icon{background:#000;color:#fff}
-  .tile.rot-on .sub{opacity:.6}
-  .tile.rot-on .dot{background:#000}
-  /* SLIDER - HITAM PUTIH */
-  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .slider-box{padding:14px;height:158px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;cursor:pointer}
-  .slider-box .fill{position:absolute;bottom:0;left:0;right:0;background:#fff;transition:.15s;z-index:0}
-  .slider-box .content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;height:100%;color:#fff;mix-blend-mode:difference}
-  .slider-box .top{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
-  .slider-box .top svg{width:20px;height:20px}
-  .slider-box .bot{font-size:13px;font-weight:600;line-height:1.3}
-  .slider-box .bot span{font-size:20px;font-weight:700}
-  .slider-box input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
-  /* MUSIC */
-  .music{padding:13px;color:#fff;display:flex;gap:12px;align-items:center}
-  .cover{width:54px;height:54px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#000}
-  .cover svg{width:26px;height:26px}
-  .music-info{flex:1;min-width:0}
-  .music-info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .music-info span{font-size:12px;opacity:.75;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'SF Pro Text',sans-serif}
-  .progress{height:3px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:9px;overflow:hidden}
-  .progress i{display:block;height:100%;width:35%;background:#fff;border-radius:99px}
-  .controls{display:flex;gap:10px;align-items:center}
-  .controls button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);width:36px;height:36px;border-radius:50%;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center}
-  .controls button svg{width:16px;height:16px}
-  .controls button.play{width:44px;height:44px;background:#fff;color:#000}
-  .controls button.play svg{width:18px;height:18px}
-  .hint{text-align:center;color:rgba(255,255,255,.5);font-size:11px;margin-top:auto;padding:10px 0 2px}
-  /* DOWNLOAD BAR - DI LUAR AREA CAPTURE, JADI GAK IKUT KE DOWNLOAD */
-  .dl-bar{width:100%;max-width:400px;padding:12px 16px 18px;display:flex;gap:10px;background:#0a0a0a;position:sticky;bottom:0;z-index:20}
+  .edit-panel .save{width:100%;margin-top:12px;background:#fff;color:#000;border:none;padding:11px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer}
+  .dl-bar{width:100%;max-width:400px;padding:12px 16px 18px;display:flex;gap:10px;background:#000}
   .dl-bar button{flex:1;padding:13px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:7px}
-  .dl-bar .jpg{background:#fff;color:#000}
-  .dl-bar .png{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
-  .dl-bar button:active{transform:scale(.97)}
-  .dl-bar button:disabled{opacity:.5}
-  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .dl-bar .jpg{background:#fff;color:#000}.dl-bar .png{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .dl-bar button:active{transform:scale(.97)}.dl-bar button:disabled{opacity:.5}
+  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:100}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <div class="iphone" id="captureArea">
   <div class="wall"></div>
+  <div class="dock-blur"><i></i><i></i><i></i><i></i></div>
   <div class="cc">
-    <div class="clock-box">
-      <div class="toprow">
-        <div class="date" id="dateText">Senin, 21 Desember</div>
-        <!-- INI AKAN DISEMBUNYIKAN PAS DOWNLOAD -->
-        <button class="edit-btn no-export" onclick="toggleEdit()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-          Ubah
-        </button>
+    <div class="topbar">
+      <div class="topbtn no-export" onclick="toggleEdit()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </div>
-      <div class="time" id="clockText">21:12</div>
-      <div class="small" id="subText">Jakarta • 28° Cerah</div>
+      <!-- DYNAMIC ISLAND DIHAPUS -->
+      <div class="topbtn" onclick="showToast('Power ditekan')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v10"/><path d="M18.36 6.64a9 9 0 1 1-12.72 0"/></svg>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 9.5a14.5 14.5 0 0 1 17 0"/><path d="M6.5 13.2a10 10 0 0 1 11 0"/><path d="M9.4 16.8a5.5 5.5 0 0 1 5.2 0"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <span id="wifiName">Wi-Fi</span>
+      </div>
+      <div class="right"><span id="battText">100%</span><div class="batt"><i id="battFill"></i></div></div>
     </div>
 
     <div class="glass edit-panel no-export" id="editPanel">
-      <b style="font-size:15px">Ubah Waktu &amp; Tanggal</b>
-      <div class="toggle-auto">
-        <span>Atur Otomatis (jam HP asli)</span>
-        <div class="mini-switch" id="autoSwitch" onclick="toggleAuto()"></div>
-      </div>
-      <div id="manualInputs">
-        <label>Tanggal</label>
-        <input type="date" id="inputDate" value="2026-12-21">
-        <div class="row2">
-          <div><label>Jam</label><input type="number" id="inputHour" min="0" max="23" value="21"></div>
-          <div><label>Menit</label><input type="number" id="inputMin" min="0" max="59" value="12"></div>
-        </div>
-        <label>Kota / Cuaca</label>
-        <input type="text" id="inputCity" value="Jakarta • 28° Cerah" placeholder="Jakarta • 28° Cerah">
-      </div>
-      <button class="save" onclick="saveTime()">Simpan</button>
+      <b>Maker - Ubah Sesuka Lu</b>
+      <label>Judul Lagu</label><input id="inTitle" value="2112">
+      <label>Artis</label><input id="inArtist" value="Reality Club">
+      <label>Nama WiFi</label><input id="inWifi" value="Wi-Fi">
+      <label>Baterai (%)</label><input id="inBatt" type="number" min="0" max="100" value="100">
+      <label>Kecerahan (%)</label><input id="inBright" type="number" min="5" max="100" value="68">
+      <label>Volume (%)</label><input id="inVol" type="number" min="0" max="100" value="72">
+      <button class="save" onclick="saveMaker()">Terapkan</button>
     </div>
 
-    <div class="glass quad">
-      <div class="mini active airplane" onclick="toggleMini(this)">
-        <div class="ic">
-          <!-- PESAWAT iOS - SF SYMBOL airplane - BUKAN TELEPON -->
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 11.4c-.2-.6-.8-1-1.5-1.1L10.2 8.6 7.5 3.6c-.3-.6-1-.9-1.6-.7-.6.2-1 0.8-.9 1.5l.8 5.6-3.2-.7c-.6-.1-1.2.2-1.4.8-.2.6 0 1.2.6 1.5l4.4 2.5-1 3.1c-.2.6 0 1.2.5 1.5.5.3 1.2.2 1.6-.3l2.3-2.8 5.2 3c.5.3 1.1.2 1.5-.2.4-.4.5-1 .3-1.6l-1.8-5.4 4.6-1.5c.6-.2 1-.7 1-1.4zM13.5 12.8l-4.8-2.8 8.2 1.3-3.4 1.5z"/></svg>
+    <div class="row1">
+      <div class="glass connect">
+        <div class="c-icon airplane-off" onclick="toggleConn(this,'airplane')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 11.4c-.2-.6-.8-1-1.5-1.1L10.2 8.6 7.5 3.6c-.3-.6-1-.9-1.6-.7-.6.2-1 .8-.9 1.5l.8 5.6-3.2-.7c-.6-.1-1.2.2-1.4.8-.2.6 0 1.2.6 1.5l4.4 2.5-1 3.1c-.2.6 0 1.2.5 1.5.5.3 1.2.2 1.6-.3l2.3-2.8 5.2 3c.5.3 1.1.2 1.5-.2.4-.4.5-1 .3-1.6l-1.8-5.4 4.6-1.5c.6-.2 1-.7 1-1.4z"/></svg>
         </div>
-        <div><b>Mode Pesawat</b><span>Mati</span></div>
-      </div>
-      <div class="mini active wifi" onclick="toggleMini(this)">
-        <div class="ic">
-          <!-- WIFI iOS - SF SYMBOL wifi - 3 LENGKUNG PRESISI -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 9.5a14.5 14.5 0 0 1 17 0"/><path d="M6.5 13.2a10 10 0 0 1 11 0"/><path d="M9.4 16.8a5.5 5.5 0 0 1 5.2 0"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <div class="c-icon blue" onclick="toggleConn(this,'cell')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2zm0 4.5a5.5 5.5 0 0 0-5.5 5.5 5.5 5.5 0 0 0 5.5 5.5 5.5 5.5 0 0 0 5.5-5.5A5.5 5.5 0 0 0 12 6.5z" opacity=".35"/><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3z"/></svg>
         </div>
-        <div><b>Wi-Fi</b><span>Indihome_5G</span></div>
-      </div>
-      <div class="mini active bt" onclick="toggleMini(this)">
-        <div class="ic">
+        <div class="c-icon blue2" onclick="toggleConn(this,'wifi')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3.5 9.5a14.5 14.5 0 0 1 17 0"/><path d="M6.5 13.2a10 10 0 0 1 11 0"/><path d="M9.4 16.8a5.5 5.5 0 0 1 5.2 0"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="c-icon green" onclick="toggleConn(this,'bt')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 L16 12 L8 20"/><path d="M8 4 L16 20"/><path d="M11 8.5 L14.5 12 L11 15.5"/></svg>
         </div>
-        <div><b>Bluetooth</b><span>AirPods Pro</span></div>
       </div>
-      <div class="mini active data" onclick="toggleMini(this)">
-        <div class="ic">
-          <!-- DATA SELULER iOS - 4 BAR SF SYMBOL -->
-          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8" y="11.5" width="3.2" height="9.5" rx="1"/><rect x="13" y="8" width="3.2" height="13" rx="1"/><rect x="18" y="4.5" width="3.2" height="16.5" rx="1"/></svg>
+
+      <div class="glass music">
+        <div class="top-mini"><div class="airplay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/><path d="M12 18 L12 20"/><path d="M5 21l1.5-5L12 12l5.5 4L19 21"/></svg></div></div>
+        <div class="music-info"><b id="songTitle">2112</b><span id="songArtist">Reality Club</span></div>
+        <div class="music-controls">
+          <button onclick="prevSong()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 20 9 12l10-8v16Z"/><rect x="5" y="5" width="2.5" height="14" rx="1"/></svg></button>
+          <button class="play" onclick="togglePlay()"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+          <button onclick="nextSong()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m5 4 10 8-10 8V4Z"/><rect x="16.5" y="5" width="2.5" height="14" rx="1"/></svg></button>
         </div>
-        <div><b>Data Seluler</b><span>Telkomsel • 5G</span></div>
+        <div class="music-progress"><i id="prog"></i></div>
       </div>
     </div>
 
-    <div class="grid">
-      <div class="glass tile dnd-on" id="dnd" onclick="toggleTile(this,'dnd')">
-        <div class="icon-row"><span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></span><span class="dot" id="dnd-dot"></span></div>
-        <div><div class="label">Jangan Ganggu</div><div class="sub" id="dnd-sub">Aktif sampai 07:00</div></div>
+    <div class="row2">
+      <div class="circle-btn lock-on" id="rotasiBtn" onclick="toggleRotasi()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 14v4"/></svg>
       </div>
-      <div class="glass tile" id="rotasi" onclick="toggleTile(this,'rotasi')">
-        <div class="icon-row"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="dot off" id="rotasi-dot"></span></div>
-        <div><div class="label">Kunci Rotasi</div><div class="sub" id="rotasi-sub">Mati</div></div>
+      <div class="circle-btn bell-off" id="bellBtn" onclick="toggleBell()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       </div>
-    </div>
-
-    <div class="sliders">
-      <div class="glass slider-box">
-        <div class="fill" id="bright-fill" style="height:70%"></div>
-        <div class="content"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div><div class="bot"><span id="bright-val">70%</span><br>Kecerahan</div></div>
-        <input type="range" min="5" max="100" value="70" oninput="setBright(this.value)">
+      <div class="glass pill-slider">
+        <div class="fill" id="brightFill" style="height:68%"></div>
+        <div class="content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span class="pct" id="brightPct">68%</span></div>
+        <input type="range" min="5" max="100" value="68" oninput="setBright(this.value)">
       </div>
-      <div class="glass slider-box">
-        <div class="fill" id="vol-fill" style="height:45%"></div>
-        <div class="content"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div><div class="bot"><span id="vol-val">45%</span><br>Volume</div></div>
-        <input type="range" min="0" max="100" value="45" oninput="setVol(this.value)">
+      <div class="glass pill-slider">
+        <div class="fill" id="volFill" style="height:72%"></div>
+        <div class="content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span class="pct" id="volPct">72%</span></div>
+        <input type="range" min="0" max="100" value="72" oninput="setVol(this.value)">
       </div>
     </div>
 
-    <div class="glass music">
-      <div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-      <div class="music-info">
-        <b id="song-title">2112</b>
-        <span id="song-artist">Reality Club</span>
-        <div class="progress"><i id="prog"></i></div>
+    <div class="glass focus" onclick="toggleFocus(this)">
+      <div class="icons">
+        <div class="f-ic purple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></div>
+        <div class="f-ic blue" style="margin-left:-8px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5V8.5L12 3 3 8.5v7L12 21l9-5.5z"/><path d="M12 8v5M12 13l3 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="f-ic orange" style="margin-left:-8px"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
       </div>
-      <div class="controls">
-        <button onclick="prevSong()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 20 9 12l10-8v16Z"/><rect x="5" y="5" width="2.5" height="14" rx="1"/></svg></button>
-        <button class="play" onclick="togglePlay()"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
-        <button onclick="nextSong()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m5 4 10 8-10 8V4Z"/><rect x="16.5" y="5" width="2.5" height="14" rx="1"/></svg></button>
-      </div>
+      <b>Focus</b>
+      <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
     </div>
 
-    <div class="hint no-export">Fake Control Center • B/W • Swipe ke bawah untuk menutup</div>
+    <div class="grid4">
+      <div class="tool flash" onclick="toggleTool(this,'flash')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h6l-1 7h4L8 22l1-9H5l4-11z"/></svg></div>
+      <div class="tool timer" onclick="showToast('Timer dibuka')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg></div>
+      <div class="tool calc" onclick="showToast('Kalkulator dibuka')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></div>
+      <div class="tool cam" onclick="showToast('Kamera dibuka')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4" fill="#000" opacity=".25"/><circle cx="12" cy="13" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+    </div>
+    <div class="grid4">
+      <div class="tool mirror" onclick="showToast('Screen Mirroring')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="16" height="11" rx="2"/><path d="M6 15h12a2 2 0 0 0 2-2"/><path d="M12 17l-1.5 2.5h3L12 17z"/><path d="M8 20h8"/></svg></div>
+      <div class="tool qr" onclick="showToast('Scan QR Code')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h2v2h-2zM17 13h1M17 17h1M13 17h1"/></svg></div>
+      <div class="tool" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15)"></div>
+      <div class="tool" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15)"></div>
+    </div>
   </div>
 </div>
 
-<!-- TOMBOL DOWNLOAD - DI LUAR CAPTURE -->
 <div class="dl-bar">
-  <button class="jpg" onclick="downloadHD('jpg')">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-    Download JPG
-  </button>
-  <button class="png" onclick="downloadHD('png')">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-    Download PNG
-  </button>
+  <button class="jpg" onclick="downloadHD('jpg')">Download JPG</button>
+  <button class="png" onclick="downloadHD('png')">Download PNG HD</button>
 </div>
-<div class="toast" id="toast">Tersimpan ke galeri</div>
+<div class="toast" id="toast">Tersimpan</div>
 
 <script>
-  let isAuto = true;
-  let customDate = new Date(2026,11,21,21,12);
-  let customCity = 'Jakarta • 28° Cerah';
-  const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-  function updateClock(){
-    let now = isAuto ? new Date() : customDate;
-    let h = String(now.getHours()).padStart(2,'0');
-    let m = String(now.getMinutes()).padStart(2,'0');
-    document.getElementById('clockText').textContent = h+':'+m;
-    document.getElementById('dateText').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()];
-    document.getElementById('subText').textContent = customCity;
-    if(!isAuto) customDate = new Date(customDate.getTime()+1000);
-  }
-  setInterval(updateClock,1000); updateClock();
-  function toggleEdit(){ document.getElementById('editPanel').classList.toggle('show'); if(navigator.vibrate) navigator.vibrate(10); }
-  function toggleAuto(){
-    isAuto = !isAuto;
-    document.getElementById('autoSwitch').classList.toggle('off', !isAuto);
-    document.getElementById('manualInputs').style.opacity = isAuto ? '0.4' : '1';
-    document.getElementById('manualInputs').style.pointerEvents = isAuto ? 'none' : 'auto';
-  }
-  function saveTime(){
-    if(isAuto){ customCity = document.getElementById('inputCity').value || customCity; }
-    else {
-      let d = document.getElementById('inputDate').value;
-      let h = parseInt(document.getElementById('inputHour').value||21);
-      let mi = parseInt(document.getElementById('inputMin').value||12);
-      if(d){ let parts = d.split('-'); customDate = new Date(parts[0], parts[1]-1, parts[2], h, mi, 0); }
-      customCity = document.getElementById('inputCity').value || customCity;
-    }
-    updateClock();
-    document.getElementById('editPanel').classList.remove('show');
-    if(navigator.vibrate) navigator.vibrate([10,30,10]);
-  }
   function vibrate(){ if(navigator.vibrate) navigator.vibrate(10); }
-  function toggleMini(el){ el.classList.toggle('active'); vibrate();
-    let label = el.querySelector('span');
-    if(el.classList.contains('airplane')) label.textContent = el.classList.contains('active') ? 'Aktif' : 'Mati';
-  }
-  function toggleTile(el, type){
-    vibrate();
-    if(type==='dnd'){ el.classList.toggle('dnd-on'); let on = el.classList.contains('dnd-on'); document.getElementById('dnd-sub').textContent = on ? 'Aktif sampai 07:00' : 'Mati'; document.getElementById('dnd-dot').className = on ? 'dot' : 'dot off'; }
-    if(type==='rotasi'){ el.classList.toggle('rot-on'); let on = el.classList.contains('rot-on'); document.getElementById('rotasi-sub').textContent = on ? 'Aktif' : 'Mati'; document.getElementById('rotasi-dot').className = on ? 'dot' : 'dot off'; }
-  }
-  function setBright(v){
-    document.getElementById('bright-fill').style.height = v+'%';
-    document.getElementById('bright-val').textContent = v+'%';
-  }
-  function setVol(v){
-    document.getElementById('vol-fill').style.height = v+'%';
-    document.getElementById('vol-val').textContent = v+'%';
-  }
-  const songs = [{t:'2112', a:'Reality Club'},{t:'Alexandra', a:'Reality Club'},{t:'Desire', a:'Reality Club'},{t:'Anything You Want', a:'Reality Club'}];
-  let idx = 0, playing = true, p = 35;
-  function renderSong(){ document.getElementById('song-title').textContent = songs[idx].t; document.getElementById('song-artist').textContent = songs[idx].a; p = 0; }
-  function togglePlay(){
-    playing = !playing;
-    document.getElementById('playIcon').innerHTML = playing ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>' : '<path d="M7 4l13 8-13 8V4Z"/>';
-    vibrate();
-  }
-  function nextSong(){ idx = (idx+1)%songs.length; renderSong(); vibrate(); }
-  function prevSong(){ idx = (idx-1+songs.length)%songs.length; renderSong(); vibrate(); }
-  setInterval(()=>{ if(playing){ p+=0.5; if(p>100){ p=0; nextSong(); } document.getElementById('prog').style.width = p+'%'; } },1000);
-
-  // DOWNLOAD HD - SEMBUNYIKAN ELEMEN FAKE
-  async function downloadHD(format){
-    const toast = document.getElementById('toast');
-    const btns = document.querySelectorAll('.dl-bar button');
-    btns.forEach(b=>b.disabled=true);
-    toast.textContent = 'Lagi render HD...'; toast.classList.add('show');
-    // Tutup panel edit dulu biar gak ke-capture
+  function showToast(t){ const el=document.getElementById('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1800); }
+  function toggleEdit(){ document.getElementById('editPanel').classList.toggle('show'); vibrate(); }
+  function saveMaker(){
+    document.getElementById('songTitle').textContent=document.getElementById('inTitle').value||'2112';
+    document.getElementById('songArtist').textContent=document.getElementById('inArtist').value||'Reality Club';
+    document.getElementById('wifiName').textContent=document.getElementById('inWifi').value||'Wi-Fi';
+    let b=Math.max(0,Math.min(100,parseInt(document.getElementById('inBatt').value||100)));
+    document.getElementById('battText').textContent=b+'%';
+    document.getElementById('battFill').style.width=b+'%';
+    setBright(document.getElementById('inBright').value||68);
+    setVol(document.getElementById('inVol').value||72);
     document.getElementById('editPanel').classList.remove('show');
-    await new Promise(r=>setTimeout(r,150));
+    showToast('Diterapkan');
+  }
+  function toggleConn(el,type){
+    vibrate();
+    if(type==='airplane'){ el.classList.toggle('airplane-off'); el.style.background=el.classList.contains('airplane-off')?'':'#ff9500'; }
+    else { let isOff=el.classList.contains('off'); el.classList.toggle('off'); el.style.background=isOff?'':'rgba(255,255,255,.3)'; }
+  }
+  function toggleRotasi(){
+    vibrate(); let el=document.getElementById('rotasiBtn'); el.classList.toggle('lock-on');
+    el.style.background=el.classList.contains('lock-on')?'':'rgba(255,255,255,.22)';
+  }
+  function toggleBell(){ vibrate(); let el=document.getElementById('bellBtn'); el.classList.toggle('bell-off'); el.style.background=el.classList.contains('bell-off')?'':'#ff3b30'; }
+  function toggleFocus(el){ vibrate(); showToast('Focus dibuka'); }
+  function toggleTool(el,type){ vibrate(); if(type==='flash') el.classList.toggle('on'); }
+  function setBright(v){ document.getElementById('brightFill').style.height=v+'%'; document.getElementById('brightPct').textContent=v+'%'; }
+  function setVol(v){ document.getElementById('volFill').style.height=v+'%'; document.getElementById('volPct').textContent=v+'%'; }
+  const songs=[{t:'2112',a:'Reality Club'},{t:'Alexandra',a:'Reality Club'},{t:'Desire',a:'Reality Club'}];
+  let idx=0, playing=true, p=42;
+  function renderSong(){ document.getElementById('songTitle').textContent=songs[idx].t; document.getElementById('songArtist').textContent=songs[idx].a; p=0; }
+  function togglePlay(){ playing=!playing; document.getElementById('playIcon').innerHTML=playing?'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>':'<path d="M7 4l13 8-13 8V4Z"/>'; vibrate(); }
+  function nextSong(){ idx=(idx+1)%songs.length; renderSong(); vibrate(); }
+  function prevSong(){ idx=(idx-1+songs.length)%songs.length; renderSong(); vibrate(); }
+  setInterval(()=>{ if(playing){ p+=0.4; if(p>100){ p=0; nextSong(); } document.getElementById('prog').style.width=p+'%'; } },1000);
+  async function downloadHD(format){
+    const toast=document.getElementById('toast'); const btns=document.querySelectorAll('.dl-bar button');
+    btns.forEach(b=>b.disabled=true); toast.textContent='Lagi render HD...'; toast.classList.add('show');
+    document.getElementById('editPanel').classList.remove('show');
+    await new Promise(r=>setTimeout(r,200));
     try{
-      const canvas = await html2canvas(document.getElementById('captureArea'),{
-        scale:3,
-        useCORS:true,
-        backgroundColor:'#000000',
-        logging:false,
-        onclone:(doc)=>{
-          // Hapus semua yang ada class no-export di hasil download
-          doc.querySelectorAll('.no-export').forEach(el=>el.style.display='none');
-          // Pastikan font ke-load di clone
-          doc.body.style.fontFamily = "'SF Pro Display','SF Pro Text',-apple-system,sans-serif";
-        }
-      });
-      const link = document.createElement('a');
-      const now = new Date();
-      const name = 'control-center-ios27-' + now.getTime();
-      if(format==='jpg'){
-        link.href = canvas.toDataURL('image/jpeg', 0.95);
-        link.download = name + '.jpg';
-      } else {
-        link.href = canvas.toDataURL('image/png');
-        link.download = name + '.png';
-      }
-      link.click();
-      toast.textContent = format==='jpg' ? 'JPG HD tersimpan' : 'PNG HD tersimpan';
-    }catch(e){
-      toast.textContent = 'Gagal download, coba lagi';
-      console.log(e);
-    }
-    setTimeout(()=>toast.classList.remove('show'),2000);
-    btns.forEach(b=>b.disabled=false);
+      const canvas=await html2canvas(document.getElementById('captureArea'),{scale:3,useCORS:true,backgroundColor:'#000000',logging:false,onclone:(doc)=>{ doc.querySelectorAll('.no-export').forEach(el=>el.style.display='none'); }});
+      const link=document.createElement('a'); const name='control-center-2112-'+Date.now();
+      if(format==='jpg'){ link.href=canvas.toDataURL('image/jpeg',0.95); link.download=name+'.jpg'; }
+      else { link.href=canvas.toDataURL('image/png'); link.download=name+'.png'; }
+      link.click(); toast.textContent=format==='jpg'?'JPG tersimpan':'PNG HD tersimpan';
+    }catch(e){ toast.textContent='Gagal download'; console.log(e); }
+    setTimeout(()=>toast.classList.remove('show'),2200); btns.forEach(b=>b.disabled=false);
   }
 </script>
 </body>
