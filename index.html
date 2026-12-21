@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Control Center iOS 27</title>
+<style>
+  @font-face{font-family:'SF Pro Display';src:url('https://sf.abarba.me/SF-Pro-Display-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+  @font-face{font-family:'SF Pro Display';src:url('https://sf.abarba.me/SF-Pro-Display-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+  @font-face{font-family:'SF Pro Display';src:url('https://sf.abarba.me/SF-Pro-Display-Semibold.otf') format('opentype');font-weight:600;font-display:swap}
+  @font-face{font-family:'SF Pro Display';src:url('https://sf.abarba.me/SF-Pro-Display-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+  @font-face{font-family:'SF Pro Text';src:url('https://sf.abarba.me/SF-Pro-Text-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+  @font-face{font-family:'SF Pro Text';src:url('https://sf.abarba.me/SF-Pro-Text-Semibold.otf') format('opentype');font-weight:600;font-display:swap}
+
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,Inter,sans-serif;-webkit-tap-highlight-color:transparent;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+  body{background:#000;display:flex;justify-content:center;min-height:100vh;overflow:hidden}
+  .iphone{width:100%;max-width:400px;height:100dvh;position:relative;overflow:hidden;background:#000}
+  .wall{position:absolute;inset:0;background:radial-gradient(600px 400px at 15% 0%, #ff6b9d 0%, transparent 60%),radial-gradient(600px 500px at 90% 20%, #4f7cff 0%, transparent 60%),radial-gradient(500px 500px at 50% 90%, #7c3aed 0%, transparent 60%),linear-gradient(180deg,#1e1b4b,#0f172a);filter:saturate(1.2)}
+  .wall::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.15)}
+  .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:118px;height:30px;background:#000;border-radius:20px;z-index:30;display:flex;align-items:center;justify-content:flex-end;padding-right:10px}
+  .notch i{width:8px;height:8px;background:#1a1a1a;border-radius:50%;display:block}
+  .cc{position:relative;z-index:5;padding:58px 16px 16px;height:100%;display:flex;flex-direction:column;gap:13px;overflow-y:auto;scrollbar-width:none}
+  .cc::-webkit-scrollbar{display:none}
+  .glass{background:linear-gradient(135deg, rgba(255,255,255,.32), rgba(255,255,255,.12) 45%, rgba(255,255,255,.18));backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.45);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.15), 0 12px 30px rgba(0,0,0,.28)}
+  svg{flex-shrink:0}
+  .clock-box{color:#fff;padding:4px 4px 2px;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .clock-box .toprow{display:flex;justify-content:space-between;align-items:center}
+  .clock-box .date{font-size:15px;font-weight:600}
+  .clock-box .time{font-size:56px;font-weight:700;letter-spacing:-0.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .clock-box .small{font-size:13px;opacity:.85;margin-top:2px;font-family:'SF Pro Text',sans-serif}
+  .edit-btn{background:rgba(255,255,255,.25);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);color:#fff;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+  .edit-btn:active{transform:scale(.95)}
+  .edit-panel{display:none;padding:14px;color:#fff}
+  .edit-panel.show{display:block;animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+  .edit-panel label{font-size:12px;opacity:.8;display:block;margin:10px 0 5px}
+  .edit-panel input{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 12px;border-radius:12px;font-size:15px;outline:none}
+  .edit-panel input::-webkit-calendar-picker-indicator{filter:invert(1)}
+  .edit-panel .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .edit-panel .save{width:100%;margin-top:14px;background:#fff;color:#000;border:none;padding:11px;border-radius:99px;font-weight:700;font-size:15px;cursor:pointer}
+  .edit-panel .toggle-auto{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;font-weight:600}
+  .mini-switch{width:44px;height:26px;background:#34c759;border-radius:99px;position:relative;cursor:pointer;flex-shrink:0}
+  .mini-switch::after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;right:2px;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:.2s}
+  .mini-switch.off{background:rgba(255,255,255,.3)}
+  .mini-switch.off::after{right:auto;left:2px}
+  .quad{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mini{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:11px 10px;cursor:pointer;color:#fff;transition:.18s}
+  .mini:active{transform:scale(.96)}
+  .mini .ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;background:rgba(255,255,255,.18);color:#fff}
+  .mini .ic svg{width:19px;height:19px}
+  .mini b{font-size:13px;display:block;line-height:1.15;font-weight:600}
+  .mini span{font-size:11px;opacity:.75;line-height:1.2;font-family:'SF Pro Text',sans-serif}
+  .mini.active{background:rgba(255,255,255,.95);color:#000;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  .mini.active span{opacity:.55}
+  .mini.active.airplane .ic{background:#ff9500;color:#fff}
+  .mini.active.wifi .ic{background:#007aff;color:#fff}
+  .mini.active.bt .ic{background:#007aff;color:#fff}
+  .mini.active.data .ic{background:#34c759;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tile{padding:14px;min-height:78px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s}
+  .tile:active{transform:scale(.97)}
+  .tile .icon-row{display:flex;justify-content:space-between;align-items:flex-start}
+  .tile .icon{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+  .tile .icon svg{width:19px;height:19px}
+  .tile .dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9;margin-top:4px}
+  .tile .dot.off{background:transparent;border:1.5px solid rgba(255,255,255,.7)}
+  .tile .label{font-size:14px;font-weight:600}
+  .tile .sub{font-size:12px;opacity:.75;margin-top:1px;font-family:'SF Pro Text',sans-serif}
+  .tile.dnd-on{background:linear-gradient(135deg,rgba(175,82,222,.85),rgba(120,60,220,.85));border-color:rgba(255,255,255,.5)}
+  .tile.dnd-on .icon{background:rgba(255,255,255,.3)}
+  .tile.rot-on{background:rgba(255,255,255,.95);color:#000}
+  .tile.rot-on .icon{background:#ff3b30;color:#fff}
+  .tile.rot-on .sub{opacity:.6}
+  .tile.rot-on .dot{background:#000}
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .slider-box{padding:14px;height:158px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;cursor:pointer}
+  .slider-box .fill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.85));transition:.15s;z-index:0}
+  .slider-box .content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;height:100%}
+  .slider-box .top{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+  .slider-box .top svg{width:20px;height:20px}
+  .slider-box .bot{font-size:13px;font-weight:600;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .slider-box .bot span{font-size:20px;font-weight:700}
+  .slider-box input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
+  .music{padding:13px;color:#fff;display:flex;gap:12px;align-items:center}
+  .cover{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#ff2d55,#ff9f0a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,.3);color:#fff}
+  .cover svg{width:26px;height:26px}
+  .music-info{flex:1;min-width:0}
+  .music-info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .music-info span{font-size:12px;opacity:.75;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'SF Pro Text',sans-serif}
+  .progress{height:3px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:9px;overflow:hidden}
+  .progress i{display:block;height:100%;width:35%;background:#fff;border-radius:99px}
+  .controls{display:flex;gap:10px;align-items:center}
+  .controls button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);width:36px;height:36px;border-radius:50%;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center}
+  .controls button svg{width:16px;height:16px}
+  .controls button.play{width:44px;height:44px;background:#fff;color:#000}
+  .controls button.play svg{width:18px;height:18px}
+  .hint{text-align:center;color:rgba(255,255,255,.65);font-size:11px;margin-top:auto;padding:10px 0 2px;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div class="iphone">
+  <div class="wall"></div>
+  <div class="notch"><i></i></div>
+  <div class="cc">
+    <div class="clock-box">
+      <div class="toprow">
+        <div class="date" id="dateText">Senin, 21 Desember</div>
+        <button class="edit-btn" onclick="toggleEdit()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+          Ubah
+        </button>
+      </div>
+      <div class="time" id="clockText">21:12</div>
+      <div class="small" id="subText">Jakarta • 28° Cerah • iOS 27</div>
+    </div>
+
+    <div class="glass edit-panel" id="editPanel">
+      <b style="font-size:15px">Ubah Waktu &amp; Tanggal</b>
+      <div class="toggle-auto">
+        <span>Atur Otomatis (jam HP asli)</span>
+        <div class="mini-switch" id="autoSwitch" onclick="toggleAuto()"></div>
+      </div>
+      <div id="manualInputs">
+        <label>Tanggal</label>
+        <input type="date" id="inputDate" value="2026-12-21">
+        <div class="row2">
+          <div><label>Jam</label><input type="number" id="inputHour" min="0" max="23" value="21"></div>
+          <div><label>Menit</label><input type="number" id="inputMin" min="0" max="59" value="12"></div>
+        </div>
+        <label>Kota / Cuaca</label>
+        <input type="text" id="inputCity" value="Jakarta • 28° Cerah" placeholder="Jakarta • 28° Cerah">
+      </div>
+      <button class="save" onclick="saveTime()">Simpan</button>
+    </div>
+
+    <div class="glass quad">
+      <div class="mini active airplane" onclick="toggleMini(this)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.83 0l2.12 2.12a2 2 0 0 1 0 2.83l-1.42 1.42a2 2 0 0 1-2.12.49a17.2 17.2 0 0 1-8.2-5.08a17.2 17.2 0 0 1-5.08-8.2a2 2 0 0 1 .49-2.12l1.42-1.42a2 2 0 0 1 2.83 0l2.12 2.12a2 2 0 0 1 0 2.83l-1.27 1.27a16 16 0 0 0 2.6 3.41Z"/></svg></div>
+        <div><b>Mode Pesawat</b><span>Mati</span></div>
+      </div>
+      <div class="mini active wifi" onclick="toggleMini(this)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <div><b>Wi-Fi</b><span>Indihome_5G</span></div>
+      </div>
+      <div class="mini active bt" onclick="toggleMini(this)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5-2V9l5-2L7 17"/><path d="M7 7h0M17 17h0"/></svg></div>
+        <div><b>Bluetooth</b><span>AirPods Pro</span></div>
+      </div>
+      <div class="mini active data" onclick="toggleMini(this)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 20V4"/></svg></div>
+        <div><b>Data Seluler</b><span>Telkomsel • 5G</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="glass tile dnd-on" id="dnd" onclick="toggleTile(this,'dnd')">
+        <div class="icon-row"><span class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></span><span class="dot" id="dnd-dot"></span></div>
+        <div><div class="label">Jangan Ganggu</div><div class="sub" id="dnd-sub">Aktif sampai 07:00</div></div>
+      </div>
+      <div class="glass tile" id="rotasi" onclick="toggleTile(this,'rotasi')">
+        <div class="icon-row"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="dot off" id="rotasi-dot"></span></div>
+        <div><div class="label">Kunci Rotasi</div><div class="sub" id="rotasi-sub">Mati</div></div>
+      </div>
+    </div>
+
+    <div class="sliders">
+      <div class="glass slider-box">
+        <div class="fill" id="bright-fill" style="height:70%"></div>
+        <div class="content"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div><div class="bot"><span id="bright-val">70%</span><br>Kecerahan</div></div>
+        <input type="range" min="5" max="100" value="70" oninput="setBright(this.value)">
+      </div>
+      <div class="glass slider-box">
+        <div class="fill" id="vol-fill" style="height:45%"></div>
+        <div class="content"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div><div class="bot"><span id="vol-val">45%</span><br>Volume</div></div>
+        <input type="range" min="0" max="100" value="45" oninput="setVol(this.value)">
+      </div>
+    </div>
+
+    <div class="glass music">
+      <div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <div class="music-info">
+        <b id="song-title">2112</b>
+        <span id="song-artist">Reality Club</span>
+        <div class="progress"><i id="prog"></i></div>
+      </div>
+      <div class="controls">
+        <button onclick="prevSong()" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 20 9 12l10-8v16Z"/><rect x="5" y="5" width="2.5" height="14" rx="1"/></svg></button>
+        <button class="play" onclick="togglePlay()" aria-label="Play Pause"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+        <button onclick="nextSong()" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m5 4 10 8-10 8V4Z"/><rect x="16.5" y="5" width="2.5" height="14" rx="1"/></svg></button>
+      </div>
+    </div>
+
+    <div class="hint">Fake Control Center • iOS 27 Liquid Glass • Swipe ke bawah untuk menutup</div>
+  </div>
+</div>
+
+<script>
+  let isAuto = true;
+  let customDate = new Date(2026,11,21,21,12);
+  let customCity = 'Jakarta • 28° Cerah • iOS 27';
+  const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  function updateClock(){
+    let now = isAuto ? new Date() : customDate;
+    let h = String(now.getHours()).padStart(2,'0');
+    let m = String(now.getMinutes()).padStart(2,'0');
+    document.getElementById('clockText').textContent = h+':'+m;
+    document.getElementById('dateText').textContent = days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()];
+    document.getElementById('subText').textContent = customCity;
+    if(!isAuto) customDate = new Date(customDate.getTime()+1000);
+  }
+  setInterval(updateClock,1000); updateClock();
+  function toggleEdit(){ document.getElementById('editPanel').classList.toggle('show'); if(navigator.vibrate) navigator.vibrate(10); }
+  function toggleAuto(){
+    isAuto = !isAuto;
+    document.getElementById('autoSwitch').classList.toggle('off', !isAuto);
+    document.getElementById('manualInputs').style.opacity = isAuto ? '0.4' : '1';
+    document.getElementById('manualInputs').style.pointerEvents = isAuto ? 'none' : 'auto';
+  }
+  function saveTime(){
+    if(isAuto){ customCity = document.getElementById('inputCity').value || customCity; }
+    else {
+      let d = document.getElementById('inputDate').value;
+      let h = parseInt(document.getElementById('inputHour').value||21);
+      let mi = parseInt(document.getElementById('inputMin').value||12);
+      if(d){ let parts = d.split('-'); customDate = new Date(parts[0], parts[1]-1, parts[2], h, mi, 0); }
+      customCity = document.getElementById('inputCity').value || customCity;
+    }
+    updateClock();
+    document.getElementById('editPanel').classList.remove('show');
+    if(navigator.vibrate) navigator.vibrate([10,30,10]);
+  }
+  function vibrate(){ if(navigator.vibrate) navigator.vibrate(10); }
+  function toggleMini(el){ el.classList.toggle('active'); vibrate();
+    let label = el.querySelector('span');
+    if(el.classList.contains('airplane')) label.textContent = el.classList.contains('active') ? 'Aktif' : 'Mati';
+  }
+  function toggleTile(el, type){
+    vibrate();
+    if(type==='dnd'){ el.classList.toggle('dnd-on'); let on = el.classList.contains('dnd-on'); document.getElementById('dnd-sub').textContent = on ? 'Aktif sampai 07:00' : 'Mati'; document.getElementById('dnd-dot').className = on ? 'dot' : 'dot off'; }
+    if(type==='rotasi'){ el.classList.toggle('rot-on'); let on = el.classList.contains('rot-on'); document.getElementById('rotasi-sub').textContent = on ? 'Aktif' : 'Mati'; document.getElementById('rotasi-dot').className = on ? 'dot' : 'dot off'; }
+  }
+  function setBright(v){
+    document.getElementById('bright-fill').style.height = v+'%';
+    document.getElementById('bright-val').textContent = v+'%';
+    document.querySelector('.wall').style.filter = 'saturate(1.2) brightness('+(0.55 + v/180)+')';
+  }
+  function setVol(v){
+    document.getElementById('vol-fill').style.height = v+'%';
+    document.getElementById('vol-val').textContent = v+'%';
+  }
+  const songs = [
+    {t:'2112', a:'Reality Club'},
+    {t:'Alexandra', a:'Reality Club'},
+    {t:'Desire', a:'Reality Club'},
+    {t:'Anything You Want', a:'Reality Club'},
+  ];
+  let idx = 0, playing = true, p = 35;
+  function renderSong(){
+    document.getElementById('song-title').textContent = songs[idx].t;
+    document.getElementById('song-artist').textContent = songs[idx].a;
+    p = 0;
+  }
+  function togglePlay(){
+    playing = !playing;
+    document.getElementById('playIcon').innerHTML = playing
+      ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+      : '<path d="M7 4l13 8-13 8V4Z"/>';
+    vibrate();
+  }
+  function nextSong(){ idx = (idx+1)%songs.length; renderSong(); vibrate(); }
+  function prevSong(){ idx = (idx-1+songs.length)%songs.length; renderSong(); vibrate(); }
+  setInterval(()=>{ if(playing){ p+=0.5; if(p>100){ p=0; nextSong(); } document.getElementById('prog').style.width = p+'%'; } },1000);
+</script>
+</body>
+</html>
